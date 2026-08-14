@@ -216,3 +216,17 @@ Debugging :
 62. Operational errors are the erorrs that the user can make , like writing a wrong route while programming errors are generally made by us developers like trying to access an undefined varible , or using await instead of async
 63. When we use next(err) js assumes that it refers to the global error handling middleware.
 64. PUT is replacement so we replace the entire object with what we are sending in the body , whereas patch is a update where a specific objects remians same and only certain fields are updated.
+65. If we declare a function async it automatically returns a promise , it is upto us if we require to put await somewhere in between , else don't use async.Unless a function explicitily returns a promise.
+    explicitily returning a promise :
+    function getData() {
+    return new Promise((resolve, reject) => {
+    // do something asynchronous
+    });
+    }
+66. process.on('unhandledRejection', (err) => {
+    console.log(err.name, err.message);
+    }); this is a global level function that will handle any unhandeled exception that might appear in our code , like if we write our uri and password wrongly or anything like that which is not part of our codebase
+    .
+67. We use server.close(() => {
+    process.exit();
+    }); so server is assigned a server object by app.listen so when we try to do server.close it waits for the tasks currently in the event loop to finish and then shuts down the server.

@@ -10,6 +10,15 @@ const port = process.env.PORT || 3000;
 
 //database schema
 
-app.listen(port, () => {
-  console.log(`App running on port ${port}`);
+const server = app.listen(port, () => {
+  console.log(`App running on port ${port}`); //this returns a server object
+});
+
+process.on('unhandledRejection', (err) => {
+  console.log(err.name, err.message);
+  console.log('Unhandled rejection , shutting down...');
+  server.close(() => {
+    process.exit();
+  });
+  //shuts down the whole application
 });
