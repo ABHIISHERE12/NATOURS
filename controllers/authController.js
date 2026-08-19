@@ -1,3 +1,4 @@
+const { promisify } = require('util');
 const jwt = require('jsonwebtoken');
 const User = require('./../models/userModel');
 const catchAsync = require('./../utils/catchAsync');
@@ -68,7 +69,9 @@ exports.protect = catchAsync(async (req, res, next) => {
   if (!token) {
     return next(new AppError('You are not logged in', 401));
   }
+  const decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET);
   //check if user still exists
+
   //Check if user changed passwrd after jwt was issued
   next();
 });
