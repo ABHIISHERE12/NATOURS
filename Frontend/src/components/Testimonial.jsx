@@ -2,7 +2,7 @@ import React from 'react';
 
 const Testimonial = () => {
   return (
-    <section className="grid-row" aria-label="Traveler Testimonial">
+    <section id="testimonials" className="grid-row" aria-label="Traveler Testimonial">
       <div className="col span-2 p-0">
         <figure className="testimonial-image-wrapper">
            <img 

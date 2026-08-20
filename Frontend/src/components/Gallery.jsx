@@ -2,7 +2,7 @@ import React from 'react';
 
 const Gallery = () => {
   return (
-    <section className="destinations-section" aria-label="Destinations">
+    <section id="gallery" className="destinations-section" aria-label="Destinations">
       <div className="destinations-header">
         <div className="label">Destinations</div>
         <div className="destinations-header-content">

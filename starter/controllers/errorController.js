@@ -20,7 +20,7 @@ const sendErrorDev = (err, res) => {
     error: err,
   });
 };
-
+const handleJWTError = (err) => new AppError('Invalid token', 401);
 const sendErrorProd = (err, res) => {
   if (err.isOperational) {
     res.status(err.statusCode).json({
@@ -52,6 +52,7 @@ module.exports = (err, req, res, next) => {
     if (error.code === 11000) error = handleDuplicateFieldsDB(error);
     if (error.name === 'ValidationError')
       error = handleValidationErrorDb(error);
+    if (error.name === 'JsonWebTokenError') error = HandleJWTError(error);
     sendErrorProd(error, res);
   }
 };

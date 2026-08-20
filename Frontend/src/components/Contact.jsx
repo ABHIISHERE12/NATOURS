@@ -3,7 +3,7 @@ import React from 'react';
 const Contact = () => {
   return (
     <>
-      <section className="grid-row" aria-label="Contact Section Header">
+      <section id="contact" className="grid-row" aria-label="Contact Section Header">
         <div className="col">
           <div className="label">CONTACT</div>
         </div>

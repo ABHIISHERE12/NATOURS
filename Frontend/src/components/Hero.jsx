@@ -1,6 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
+import MenuDrawer from './MenuDrawer';
 
 const Hero = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
     <section className="hero-section" aria-label="Introduction">
       {/* Background grid lines */}
@@ -13,7 +16,13 @@ const Hero = () => {
 
       <header className="hero-nav">
         <div className="logo">NATOURS</div>
-        <button className="menu-btn-minimal" aria-label="Open menu">MENU</button>
+        <button 
+          className="menu-btn-minimal" 
+          aria-label="Open menu"
+          onClick={() => setIsMenuOpen(true)}
+        >
+          MENU
+        </button>
       </header>
       <div className="hero-text-container">
         <h1 className="hero-title">NATOURS</h1>
@@ -30,6 +39,8 @@ const Hero = () => {
           <div className="scroll-line"></div>
         </div>
       </figure>
+
+      <MenuDrawer isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
     </section>
   );
 };

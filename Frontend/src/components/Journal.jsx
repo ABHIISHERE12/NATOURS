@@ -3,7 +3,7 @@ import React from 'react';
 const Journal = () => {
   return (
     <>
-      <section className="grid-row" aria-label="Journal Section Header">
+      <section id="journal" className="grid-row" aria-label="Journal Section Header">
         <div className="col">
           <div className="label">Journal</div>
         </div>

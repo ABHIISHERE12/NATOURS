@@ -2,7 +2,7 @@ import React from 'react';
 
 const About = () => {
   return (
-    <article className="grid-row" aria-labelledby="about-heading">
+    <article id="about" className="grid-row" aria-labelledby="about-heading">
       <div className="col span-2">
         <h2 id="about-heading" className="text-large" style={{ maxWidth: '800px', marginBottom: 'var(--space-md)' }}>
           We create unforgettable adventures in nature.

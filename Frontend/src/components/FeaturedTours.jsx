@@ -1,71 +1,64 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { treksData } from '../data/treks';
 
 const FeaturedTours = () => {
+  // Retrieve the 2 popular treks from the shared dataset
+  const popularTreks = [
+    treksData.find(t => t.name === 'Kedarkantha Trek'),
+    treksData.find(t => t.name === 'Valley of Flowers Trek')
+  ].filter(Boolean);
+
   return (
     <>
-      <section className="grid-row" aria-label="Featured Tours Header">
+      <section id="tours" className="grid-row" aria-label="Popular Treks Header">
         <div className="col">
-          <div className="label">Featured Tours</div>
+          <div className="label">Popular Treks</div>
         </div>
         <div className="col mobile-hide"></div>
         <div className="col span-2">
           <h2 className="text-large">
-            We design modern, forward-thinking journeys that harmonize beautifully with their natural environment.
+            We design modern, forward-thinking treks that harmonize beautifully with their natural environment.
           </h2>
         </div>
       </section>
 
-      <section className="grid-row" aria-label="Featured Tours Grid">
-        <article className="col span-2">
-          <div className="tour-card group">
-            <figure className="tour-image-container">
-              <img 
-                src="https://images.unsplash.com/photo-1527004013197-933c4bb611b3?auto=format&fit=crop&q=80&w=2000" 
-                alt="Patagonia, Chile" 
-                className="tour-image"
-                loading="lazy" 
-              />
-            </figure>
-            <div className="tour-content">
-              <div className="tour-meta">
-                <span className="tour-location">Patagonia, Chile</span>
-                <span className="tour-price">$2,499</span>
-              </div>
-              <h3 className="tour-title">Torres del Paine Trek</h3>
-              <div className="tour-footer">
-                <span>14 Days</span>
-                <span className="tour-divider"></span>
-                <span>Challenging</span>
-              </div>
-            </div>
-          </div>
-        </article>
-        
-        <article className="col span-2">
-          <div className="tour-card group">
-            <figure className="tour-image-container">
-              <img 
-                src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&q=80&w=2000" 
-                alt="Kyoto, Japan" 
-                className="tour-image"
-                loading="lazy"
-              />
-            </figure>
-            <div className="tour-content">
-              <div className="tour-meta">
-                <span className="tour-location">Kyoto, Japan</span>
-                <span className="tour-price">$3,150</span>
-              </div>
-              <h3 className="tour-title">Ancient Trails & Temples</h3>
-              <div className="tour-footer">
-                <span>10 Days</span>
-                <span className="tour-divider"></span>
-                <span>Moderate</span>
+      <section className="grid-row" aria-label="Popular Treks Grid" style={{ borderBottom: 'none' }}>
+        {popularTreks.map((trek) => (
+          <article key={trek.name} className="col span-2" style={{ borderBottom: '1px solid var(--border)', paddingBottom: 'var(--space-md)' }}>
+            <div className="tour-card group">
+              <figure className="tour-image-container">
+                <img 
+                  src={trek.photo} 
+                  alt={`${trek.name}, ${trek.location}`} 
+                  className="tour-image"
+                  loading="lazy" 
+                />
+              </figure>
+              <div className="tour-content">
+                <div className="tour-meta">
+                  <span className="tour-location">{trek.location}</span>
+                  <span className="tour-price">₹{trek.budget.toLocaleString('en-IN')}</span>
+                </div>
+                <h3 className="tour-title">{trek.name}</h3>
+                <div className="tour-footer">
+                  <span>{trek.duration}</span>
+                  <span className="tour-divider"></span>
+                  <span>{trek.difficulty}</span>
+                </div>
               </div>
             </div>
-          </div>
-        </article>
+          </article>
+        ))}
       </section>
+
+      <div className="grid-row" style={{ borderBottom: '1px solid var(--border)' }}>
+        <div className="col span-4" style={{ display: 'flex', justifyContent: 'center', padding: 'var(--space-md) 0 var(--space-lg) 0' }}>
+          <Link to="/treks" className="show-more-link">
+            Show More Treks &rarr;
+          </Link>
+        </div>
+      </div>
     </>
   );
 };

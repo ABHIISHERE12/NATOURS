@@ -1,4 +1,5 @@
 import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './index.css';
 
 // Components
@@ -10,21 +11,31 @@ import Testimonial from './components/Testimonial';
 import Journal from './components/Journal';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import TreksPage from './components/TreksPage';
+
+const Home = () => {
+  return (
+    <main className="wrapper">
+      <Hero />
+      <About />
+      <FeaturedTours />
+      <Gallery />
+      <Testimonial />
+      <Journal />
+      <Contact />
+      <Footer />
+    </main>
+  );
+};
 
 function App() {
   return (
-    <>
-      <main className="wrapper">
-        <Hero />
-        <About />
-        <FeaturedTours />
-        <Gallery />
-        <Testimonial />
-        <Journal />
-        <Contact />
-        <Footer />
-      </main>
-    </>
+    <Router>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/treks" element={<TreksPage />} />
+      </Routes>
+    </Router>
   );
 }
 

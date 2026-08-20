@@ -230,3 +230,25 @@ Debugging :
 67. We use server.close(() => {
     process.exit();
     }); so server is assigned a server object by app.listen so when we try to do server.close it waits for the tasks currently in the event loop to finish and then shuts down the server.
+    68.To validate an email field always use validate.isEmail , using validate:[] using npm validate package
+
+        never use a arrow function if you want to create a this keyword , arrow functions do not have their own this keyword
+
+68. Auth steps:
+    -> Create user model and user controller
+    ->use bycrpt on our passwords , it salts and hashes the password , salting means it adds random Strings to our password and then hashes it
+    ->We hash using bcrypt.hash(password,cost) , this cost factor tells us how expensive hashing our password will be , we deliberately keep it a larger number so this num means 2^num cost on the cpu so any attacker would have to wait a lot of time just to hash one password.
+    ->In advanced authentication we use hashing in our model , so it means whenever the user changes some thing we run a prehook , so if the password isModified hash it and if another other field like name or email is modified we do not really hash the password again.
+69. JWT is stateless that means we do not need to store any extra information in our server as sessions , restful api has to be stateless hence we use this in place of storing user information as sessions on our server.
+
+////////
+
+70. AUTHENTICATION FLOW :
+    ->User tries to login into the site using their login details.
+    -> So first we encode the users details and it is stored in our payload and the header contains details like the algorithm used for encryption etc. now this header+payload+the jwt_secret stored as our env varible (stored in our server) creates the signature , this signature + our header+payload creates a jwt which is sent to the client.
+    ->So next time whenever the client wants to go to a protected route they send the token , this token is taken and the payload and signature are sepearted using the payload+header+our signature in our server we send create a signature , if this signature matches our original signature which is present in the jwt token then the user is allowed access.
+    ->This is done at every protected route.
+71. A great way to hack someones website is to see their confirmPassword field most of the nwebies forget to set it to undefined hence we can access it
+
+72.To sign a token we use jwt.sign(payload,secret,expiresin(genrally a callback))
+73.The jwt send by the server is stored in the websites local Storage or cookies.

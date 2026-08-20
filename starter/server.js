@@ -1,6 +1,10 @@
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
-dotenv.config({ path: './config.env' }); // it brings the value of the env files which we will use in our app, os declaring it after app makes no sense , all the env variable in app would be undefined
+dotenv.config({ path: './config.env' });
+process.on('uncaughtException', (err) => {
+  console.log('Uncaughtexception');
+  process.exit(1);
+}); // it brings the value of the env files which we will use in our app, os declaring it after app makes no sense , all the env variable in app would be undefined
 const app = require('./app');
 //saves env from our file and saves it for nodeks
 // console.log(process.env);
@@ -18,7 +22,7 @@ process.on('unhandledRejection', (err) => {
   console.log(err.name, err.message);
   console.log('Unhandled rejection , shutting down...');
   server.close(() => {
-    process.exit();
+    process.exit(1);
   });
   //shuts down the whole application
 });
