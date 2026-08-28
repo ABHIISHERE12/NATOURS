@@ -60,10 +60,10 @@ exports.protect = catchAsync(async (req, res, next) => {
   //getting token and checking if it exists
   let token;
   if (
-    req.headers.authorisation &&
-    req.headers.authorisation.startsWith('Bearer')
+    req.headers.authorization &&
+    req.headers.authorization.startsWith('Bearer')
   ) {
-    token = req.header.authorisation.split(' ')[1];
+    token = req.headers.authorization.split(' ')[1];
   }
   //Verification of token
   if (!token) {
@@ -71,7 +71,25 @@ exports.protect = catchAsync(async (req, res, next) => {
   }
   const decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET);
   //check if user still exists
-
+  const freshUser = await User.findById(decoded.id);
+  if (!freshUser) return next(new AppError('The user does not exists', 401));
   //Check if user changed passwrd after jwt was issued
+  if (freshUser.changedPasswordAfter(decoded.iat)) {
+    return next(new AppError('User changed password please login again'));
+  }
+
+  //grant access to the proctected route
+  req.user = freshUser;
   next();
 });
+exports.restrictTo = (...roles) => {
+  //this is closure
+  return (req, res, next) => {
+    if (!roles.includes(req.user.roles)) {
+      return next(
+        new AppError('You do not have permission to perform this action', 403),
+      );
+    }
+    next();
+  };
+};

@@ -12,6 +12,7 @@ import Journal from './components/Journal';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import TreksPage from './components/TreksPage';
+import TrekDetailPage from './components/TrekDetailPage';
 
 const Home = () => {
   return (
@@ -34,6 +35,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/treks" element={<TreksPage />} />
+        <Route path="/treks/:slug" element={<TrekDetailPage />} />
       </Routes>
     </Router>
   );

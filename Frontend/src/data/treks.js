@@ -1,4 +1,9 @@
 import trekkData from './trekkdata';
+import trekAbout from './trekAbout';
+import trekFacts from './trekFacts';
+import trekKnowBefore from './trekKnowBefore';
+import trekReviews from './trekReviews';
+import trekGallery from './trekGallery';
 
 // Map of additional parameters to enrich the raw data
 const enrichmentMap = {
@@ -124,13 +129,78 @@ const enrichmentMap = {
   }
 };
 
+const heroStats = {
+  'Kedarkantha Trek': { rating: 4.8, reviews: 124, distance: '20 km' },
+  'Hampta Pass Trek': { rating: 4.7, reviews: 98, distance: '26 km' },
+  'Valley of Flowers Trek': { rating: 4.9, reviews: 156, distance: '16 km' },
+  'Brahmatal Trek': { rating: 4.8, reviews: 110, distance: '24 km' },
+  'Dayara Bugyal Trek': { rating: 4.6, reviews: 72, distance: '20 km' },
+  'Triund Trek': { rating: 4.5, reviews: 210, distance: '9 km' },
+  'Nag Tibba Trek': { rating: 4.4, reviews: 88, distance: '12 km' },
+  'Chopta Chandrashila Trek': { rating: 4.7, reviews: 143, distance: '16 km' },
+  'Markha Valley Trek': { rating: 4.8, reviews: 67, distance: '65 km' },
+  'Goechala Trek': { rating: 4.9, reviews: 91, distance: '90 km' },
+  'Rupin Pass Trek': { rating: 4.7, reviews: 54, distance: '52 km' },
+  'Kashmir Great Lakes Trek': { rating: 4.9, reviews: 102, distance: '72 km' },
+  'Tarsar Marsar Trek': { rating: 4.8, reviews: 61, distance: '48 km' },
+  'Sandakphu Trek': { rating: 4.6, reviews: 79, distance: '45 km' },
+  'Bhrigu Lake Trek': { rating: 4.5, reviews: 83, distance: '25 km' },
+  'Beas Kund Trek': { rating: 4.4, reviews: 70, distance: '16 km' },
+  'Tadiandamol Trek': { rating: 4.5, reviews: 45, distance: '14 km' },
+  'Kudremukh Trek': { rating: 4.6, reviews: 58, distance: '18 km' },
+  'Harishchandragad Trek': { rating: 4.5, reviews: 96, distance: '15 km' },
+  'Kodachadri Trek': { rating: 4.4, reviews: 52, distance: '14 km' }
+};
+
+const slugifyTrekName = (name) =>
+  name
+    .toLowerCase()
+    .trim()
+    .replace(/\s+trek$/, '')
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+
+const priceIncludes = [
+  'Accommodation',
+  'Meals',
+  'Trek guide',
+  'Camping equipment',
+  'Permits / entry fees (where applicable)',
+];
+
+const priceExcludes = [
+  'Travel to and from the base camp',
+  'Personal expenses',
+  'Insurance',
+  'Any optional activities',
+];
+
 export const treksData = trekkData.map(trek => {
   const enrichDetails = enrichmentMap[trek.name] || {};
+  const stats = heroStats[trek.name] || {};
+  const tagline = `${trek.description.split('.')[0]}.`;
   return {
     ...trek,
+    slug: slugifyTrekName(trek.name),
     location: enrichDetails.location || 'India',
     duration: enrichDetails.duration || '5 Days',
     difficulty: enrichDetails.difficulty || 'Moderate',
-    photo: enrichDetails.photo || 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=1000'
+    photo: enrichDetails.photo || 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=1000',
+    rating: stats.rating ?? 4.6,
+    reviews: stats.reviews ?? 80,
+    distance: stats.distance || '16 km',
+    tagline,
+    about: trekAbout[trek.name] || null,
+    facts: trekFacts[trek.name] || null,
+    knowBefore: trekKnowBefore[trek.name] || null,
+    reviewData: trekReviews[trek.name] || null,
+    gallery: trekGallery[trek.name] || [],
+    priceIncludes,
+    priceExcludes
   };
 });
+
+export const getTrekBySlug = (slug) =>
+  treksData.find((trek) => trek.slug === slug);

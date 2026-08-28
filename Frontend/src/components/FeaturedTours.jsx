@@ -25,8 +25,8 @@ const FeaturedTours = () => {
 
       <section className="grid-row" aria-label="Popular Treks Grid" style={{ borderBottom: 'none' }}>
         {popularTreks.map((trek) => (
-          <article key={trek.name} className="col span-2" style={{ borderBottom: '1px solid var(--border)', paddingBottom: 'var(--space-md)' }}>
-            <div className="tour-card group">
+          <article key={trek.slug} className="col span-2" style={{ borderBottom: '1px solid var(--border)', paddingBottom: 'var(--space-md)' }}>
+            <Link to={`/treks/${trek.slug}`} className="tour-card group">
               <figure className="tour-image-container">
                 <img 
                   src={trek.photo} 
@@ -47,7 +47,7 @@ const FeaturedTours = () => {
                   <span>{trek.difficulty}</span>
                 </div>
               </div>
-            </div>
+            </Link>
           </article>
         ))}
       </section>

@@ -52,11 +52,11 @@ const TreksPage = () => {
       <section className="grid-row treks-grid" aria-label="All Treks">
         {treksData.map((trek) => (
           <article
-            key={trek.name}
+            key={trek.slug}
             className="col span-2"
             style={{ borderBottom: '1px solid var(--border)', paddingBottom: 'var(--space-md)' }}
           >
-            <div className="tour-card">
+            <Link to={`/treks/${trek.slug}`} className="tour-card">
               <figure className="tour-image-container">
                 <img
                   src={trek.photo}
@@ -80,7 +80,7 @@ const TreksPage = () => {
                   <span>{trek.difficulty}</span>
                 </div>
               </div>
-            </div>
+            </Link>
           </article>
         ))}
       </section>

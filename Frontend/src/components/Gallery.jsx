@@ -17,6 +17,15 @@ const Gallery = () => {
         </div>
       </div>
 
+      {/* Full-width banner image — fills the white gap between header and grid */}
+      <figure className="destinations-banner" aria-hidden="true">
+        <img
+          src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=2400"
+          alt="Dramatic Himalayan mountain range at dawn"
+          loading="lazy"
+        />
+      </figure>
+
       <div className="destinations-grid" aria-label="Image Gallery">
         <figure className="dest-item dest-left-top group">
           <img src="https://images.unsplash.com/photo-1542401886-65d6c61de115?auto=format&fit=crop&q=80&w=1000" alt="Snow-capped mountain landscape" loading="lazy" />

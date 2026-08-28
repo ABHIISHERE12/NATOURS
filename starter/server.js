@@ -3,6 +3,7 @@ const dotenv = require('dotenv');
 dotenv.config({ path: './config.env' });
 process.on('uncaughtException', (err) => {
   console.log('Uncaughtexception');
+  console.log(err);
   process.exit(1);
 }); // it brings the value of the env files which we will use in our app, os declaring it after app makes no sense , all the env variable in app would be undefined
 const app = require('./app');

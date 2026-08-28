@@ -12,6 +12,8 @@ const handleValidationErrorDB = (err) => {
   return new AppError(message, 400);
 };
 
+const handleJWTExpiredError = (err) =>
+  new AppError('Your token has expired ! Please log in again ', 401);
 const sendErrorDev = (err, res) => {
   res.status(err.statusCode).json({
     status: err.status,
@@ -53,6 +55,7 @@ module.exports = (err, req, res, next) => {
     if (error.name === 'ValidationError')
       error = handleValidationErrorDb(error);
     if (error.name === 'JsonWebTokenError') error = HandleJWTError(error);
+    if (error.name === 'JWTExpiredError') error = HandleJWTExpiredError(error);
     sendErrorProd(error, res);
   }
 };

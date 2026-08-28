@@ -1,25 +1,21 @@
 import React, { useState } from 'react';
-import MenuDrawer from './MenuDrawer';
+import HeaderNavigation from './HeaderNavigation';
 
 const Hero = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
     <section className="hero-section" aria-label="Introduction">
-      {/* Background grid lines */}
-      <div className="hero-grid-lines" aria-hidden="true">
-        <div className="grid-line"></div>
-        <div className="grid-line"></div>
-        <div className="grid-line"></div>
-        <div className="grid-line"></div>
-      </div>
 
       <header className="hero-nav">
         <div className="logo">NATOURS</div>
+        
+        <HeaderNavigation isOpen={isMenuOpen} />
+
         <button 
           className="menu-btn-minimal" 
-          aria-label="Open menu"
-          onClick={() => setIsMenuOpen(true)}
+          aria-label="Toggle menu"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
         >
           MENU
         </button>
@@ -39,8 +35,6 @@ const Hero = () => {
           <div className="scroll-line"></div>
         </div>
       </figure>
-
-      <MenuDrawer isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
     </section>
   );
 };
