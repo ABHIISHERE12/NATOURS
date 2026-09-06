@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './index.css';
 
@@ -13,14 +13,19 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import TreksPage from './components/TreksPage';
 import TrekDetailPage from './components/TrekDetailPage';
+import Login from './components/Login';
+import Signup from './components/Signup';
+import { AuthProvider } from './context/AuthContext';
 
 const Home = () => {
+  const [searchQuery, setSearchQuery] = useState('');
+
   return (
     <main className="wrapper">
-      <Hero />
+      <Hero searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
       <About />
       <FeaturedTours />
-      <Gallery />
+      <Gallery searchQuery={searchQuery} />
       <Testimonial />
       <Journal />
       <Contact />
@@ -31,13 +36,17 @@ const Home = () => {
 
 function App() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/treks" element={<TreksPage />} />
-        <Route path="/treks/:slug" element={<TrekDetailPage />} />
-      </Routes>
-    </Router>
+    <AuthProvider>
+      <Router>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/treks" element={<TreksPage />} />
+          <Route path="/treks/:slug" element={<TrekDetailPage />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+        </Routes>
+      </Router>
+    </AuthProvider>
   );
 }
 

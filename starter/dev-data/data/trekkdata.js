@@ -1,4 +1,4 @@
-[
+module.exports = [
   {
     name: 'Kedarkantha Trek',
     photo: 'kedarkantha.jpg',

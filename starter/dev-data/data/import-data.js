@@ -14,9 +14,7 @@ const DB = process.env.DB.replace('<PASSWORD>', process.env.DB_PASSWORD);
 mongoose.connect(DB).then(() => console.log('✅ DB connection successful!'));
 
 // Read JSON file
-const tours = JSON.parse(
-  fs.readFileSync(`${__dirname}/tours-simple.json`, 'utf-8'),
-);
+const tours = require('./trekkdata');
 
 // Import data into DB
 const importData = async () => {

@@ -41,8 +41,17 @@ const Contact = () => {
               </div>
             </address>
 
-            <div className="map-placeholder" aria-label="Interactive Map Placeholder">
-              Interactive Map
+            <div className="map-placeholder" style={{ padding: 0, overflow: 'hidden' }} aria-label="Interactive Map">
+              <iframe
+                title="Natours Office Map"
+                src="https://maps.google.com/maps?q=Portland,%20Oregon%2097205&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="100%"
+                style={{ border: 0, display: 'block', minHeight: '350px' }}
+                allowFullScreen=""
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              ></iframe>
             </div>
           </div>
         </div>

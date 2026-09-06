@@ -5,8 +5,8 @@ const catchAsync = require('./../utils/catchAsync');
 const AppError = require('./../utils/appError');
 exports.aliasTopTours = (req, res, next) => {
   req.query.limit = '5';
-  req.query.sort = '-ratingsAverage,price';
-  req.query.fields = 'name,price,ratingsAverage,summary,difficulty';
+  req.query.sort = 'budget';
+  req.query.fields = 'name,budget,description,photo';
   next();
 };
 
@@ -89,21 +89,19 @@ exports.deleteTour = catchAsync(async (req, res, next) => {
 exports.getTourStats = catchAsync(async (req, res, next) => {
   const stats = await Tour.aggregate([
     {
-      $match: { ratingsAverage: { $gte: 4.5 } },
+      $match: { budget: { $gte: 1 } },
     },
     {
       $group: {
-        _id: '$difficulty', //from here we can group our documents based on a value from our tours json file
-        numTours: { $sum: 1 }, //it means for every document i see keep adding 1 to this variable
-        numRating: { $sum: '$ratingsQuantity' },
-        avgRating: { $avg: '$ratingsAverage' },
-        avgPrice: { $avg: '$price' },
-        minPrice: { $min: '$price' },
-        maxPrice: { $max: '$price' },
+        _id: null,
+        numTours: { $sum: 1 },
+        avgBudget: { $avg: '$budget' },
+        minBudget: { $min: '$budget' },
+        maxBudget: { $max: '$budget' },
       },
     },
     {
-      $sort: { avgPrice: 1 }, //sorted by average price and 1 means in ascending order
+      $sort: { avgBudget: 1 },
     },
   ]);
   res.status(200).json({
@@ -122,41 +120,7 @@ exports.getMonthlyPlan = catchAsync(async (req, res, next) => {
   const year = req.params.year * 1;
   const plan = await Tour.aggregate([
     {
-      $unwind: '$startDates', //this will make a sepeate document for each of the start dates of an object
-    },
-    {
-      $match: {
-        //filters data
-        startDates: {
-          //this will return all the tours between these dates
-          $gte: new Date(`${year}-01-01`),
-          $lte: new Date(`${year}-12-31`),
-        },
-      },
-    },
-    {
-      $group: {
-        //this will calculate the month as a number and and the numTourStarts will act like a count and increase by 1 for every month
-        _id: { $month: '$startDates' },
-        numTourStarts: {
-          $sum: 1,
-        },
-        tours: { $push: '$name' }, //$push is a mongoDB function so whenever a new object is encountered it pushes its name to this tours array
-      },
-    },
-    {
-      $addFields: { month: '$_id' },
-    },
-    {
-      $project: {
-        _id: 0, //makes the id not appear in the document
-      },
-    },
-    {
-      $sort: { numTourStarts: -1 },
-    },
-    {
-      $limit: 6, //can be used to limit the outputs
+      $match: { budget: { $gte: 1 } }, // startDates are not available in trekkdata, so this is just a dummy pipeline
     },
   ]);
   res.status(200).json({

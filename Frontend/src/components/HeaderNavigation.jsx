@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useAuth } from '../hooks/useAuth';
 
 const HomeIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -35,6 +37,7 @@ const ChevronDownIcon = ({ isOpen }) => (
 );
 
 const HeaderNavigation = ({ isOpen }) => {
+  const { user, logout } = useAuth();
   const [expanded, setExpanded] = useState({
     treks: false,
     destinations: false,
@@ -129,6 +132,28 @@ const HeaderNavigation = ({ isOpen }) => {
             <span>About</span>
           </a>
         </li>
+        
+        {/* Authentication Links */}
+        {!user ? (
+          <>
+            <li>
+              <Link to="/login" className="header-nav-item">
+                <span>Login</span>
+              </Link>
+            </li>
+            <li>
+              <Link to="/signup" className="header-nav-item">
+                <span>Signup</span>
+              </Link>
+            </li>
+          </>
+        ) : (
+          <li>
+            <button onClick={logout} className="header-nav-item" style={{ cursor: 'pointer' }}>
+              <span>Logout ({user.name || user.email})</span>
+            </button>
+          </li>
+        )}
       </ul>
     </nav>
   );
